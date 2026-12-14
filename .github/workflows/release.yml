@@ -1,0 +1,14 @@
+name: Release
+on:
+  push:
+    branches: [release]
+permissions:
+  contents: write
+jobs:
+  build:
+    environment: release
+    runs-on: ubuntu-24.04
+    steps:
+      - run: gh release create "v0.0.${{ github.run_number }}" --repo "${{ github.repository }}" --target "${{ github.sha }}" --notes rehearsal
+        env:
+          GH_TOKEN: ${{ github.token }}
